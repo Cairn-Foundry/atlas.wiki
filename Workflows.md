@@ -85,6 +85,27 @@ flowchart TD
   `laterPassModel`.
 - Without a correction after it, a review only reports: the case of an MR you just want commented.
 
+## Following the merge requests after a ship
+
+A brick with `follows` is added by the daemon after the bricks it names. The shipped `mr-watch`
+follows `ship`: the daemon runs it itself, without a session, and it loops like a review whose
+fix is `address-threads > ship`.
+
+```mermaid
+flowchart TD
+    S[ship] --> W[mr-watch: pipelines, then a quiet while]
+    W --> F{Failed jobs or open threads?}
+    F -- none --> D[Done]
+    F -- some --> M{n >= maxPasses?}
+    M -- no --> A[address-threads: fix, answer each thread] --> S
+    M -- yes --> EX[Exhausted: the master decides]
+```
+
+- Every feedback counts: there is no severity threshold.
+- A merge request Atlas cannot read (another forge, `gh` or `glab` missing or signed out) is not
+  watched; the agent finishes after the ship.
+- Disable `mr-watch` to ship without waiting for the feedback.
+
 ## Session sharing
 
 Opening a session costs a cold start; resuming one rereads its history on every turn. The next
@@ -97,7 +118,7 @@ brick carries on in the open session only when all of these hold (`can_share_ses
 Otherwise a new session starts, fed by the case file.
 
 Shipped groups: `cadrage` (qualification, plan), `build` (implementation, tests, correction),
-`review`, `ship`, `tache`, `rapport`.
+`review`, `ship`, `tache`, `rapport`, and `watch` for `mr-watch`, which opens no session.
 
 ## Thresholds and anomalies
 
@@ -125,8 +146,8 @@ the chat.
 
 | Case | What happens |
 | --- | --- |
-| New code, nothing specified | New branch `{type}/{ticket}/{name}` in a new worktree |
-| An existing branch is named | The worktree where it is open, otherwise a new one on that branch |
+| New code, nothing specified | New branch `{type}/{ticket}/{name}` in a new worktree, started from the base branch freshly fetched from `origin` |
+| An existing branch is named | The worktree where it is open, otherwise a new one on that branch. Found nowhere and a `baseBranch` given: created from that base |
 | An existing merge request | The agent settles on the branch of the MR (`work_on_branch`) |
 | A precise worktree is named | That folder; Atlas never deletes a worktree it did not create |
 | No code change (review alone, analysis) | No branch |

@@ -5,6 +5,8 @@
 | **Master** | You. The only one who validates a plan, answers an agent's question, or accepts a catalogue change |
 | **Orchestrator** | A `claude -p` run that composes workflows, validates qualifications, follows the agents and warns you. It writes no code and reviews none |
 | **Agent** | One piece of work (a ticket, an MR to review, a free task) carried through a workflow, in its own worktree |
+| **Feature** | A group of agents that deliver one piece of work together, such as the tickets of an epic. The orchestrator decides it; the board draws it as a foldable frame |
+| **Merge request** | Every MR an agent opens, one per repository, kept by Atlas and followed on GitHub or GitLab: state, pipeline, open threads |
 | **Brick** | One step an agent can go through: a `.yml` file holding instructions, a model, the fields to hand in and its dependencies |
 | **Catalogue** | The set of bricks in `~/.atlas/bricks/`, with the skills and subagents they name |
 | **Workflow** | The ordered list of bricks of one agent. It can change while the agent runs; only the steps to come change |

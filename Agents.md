@@ -24,6 +24,7 @@ One step at a time, without skipping one or anticipating the next.
 | `block` | An obstacle it cannot remove alone, after having tried: access denied, missing tool, broken environment |
 | `work_on_branch` | Its work is about code on a branch that already exists: Atlas opens that folder and restarts the session there |
 | `request_repo` | The work requires changing a second repository: a worktree there on the same branch |
+| `reply_to_thread` | Answers a thread of one of its merge requests: what it fixed and in which commit, or why it leaves it. Never resolves the thread |
 | `propose_note` | The master taught it something every agent of the project should know. Does not block the work |
 
 ## Working rules
@@ -66,6 +67,15 @@ At the start of a session an agent also reads the notes of its project.
 | The agent is blocked | Read its terminal, remove the obstacle, then have it resumed |
 | A review is exhausted | Decide: ship as it stands, another correction, or stop |
 | A catalogue or note card | Validate or refuse it in the chat |
+| The watch of the merge requests is held | A pipeline never ended or an MR could not be read: check it, then have the agent resumed |
+
+## On the board
+
+- Each agent is a card, named `ticketRef: title`, inside the frame of its feature when it has one.
+- Its merge requests show with their state, their pipeline and the threads left to handle; they
+  also appear as cards in the chat and in the session.
+- A finished step opens on its recap: what it delivered, its duration, its tokens and its tool
+  calls. A finished workflow with a report shows a chip to open it.
 
 ## Trust
 

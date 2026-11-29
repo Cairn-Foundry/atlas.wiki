@@ -11,9 +11,9 @@ needs you.
 
 | Page | What it covers |
 | --- | --- |
-| [[Concepts]] | The vocabulary: master, orchestrator, agent, brick, workflow, case file, session |
+| [[Concepts]] | The vocabulary: master, orchestrator, agent, feature, brick, workflow, case file, session |
 | [[Workflows]] | How a workflow is composed, validated and run; the review loop; session sharing |
-| [[Shipped Bricks]] | The ten bricks Atlas ships and the usual workflows built from them |
+| [[Shipped Bricks]] | The twelve bricks Atlas ships and the usual workflows built from them |
 | [[Creating a Brick]] | Writing, installing, editing and disabling a brick, step by step |
 | [[Brick Reference]] | Every key of a brick file and the rules the daemon enforces |
 | [[Skills and Subagents]] | Handing a skill or a subagent to the sessions of a brick |

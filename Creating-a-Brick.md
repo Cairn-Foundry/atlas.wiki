@@ -102,6 +102,8 @@ optional.
 More rules of thumb:
 
 - Written once, in English. The agent is told which language to speak to the master.
+- Add `labels` with a French and an English name and description: that is what the master reads
+  in the settings.
 - Pick the cheapest model that does the job: `haiku` to execute a recipe, `sonnet` to build, `opus`
   for a judgement.
 - Same `session` and same `model` as a neighbour lets both share one session. Use
@@ -143,7 +145,8 @@ Its `complete_step` must give `findingsAboveThreshold`. See the review loop in [
 
 ## Disabling a brick
 
-A brick is never deleted. List its id in `~/.atlas/bricks/.disabled.json`:
+A brick is never deleted. Switch it off in the **Bricks** tab of the settings, or list its id in
+`~/.atlas/bricks/.disabled.json`:
 
 ```json
 ["rapport"]
@@ -153,6 +156,8 @@ A brick is never deleted. List its id in `~/.atlas/bricks/.disabled.json`:
 - Agents that already have it keep it.
 - A shipped brick stays disabled through the updates.
 - Atlas refuses to disable a brick that a brick in service needs (`requires`, `fixedBy`).
+- A brick that `follows` another is no longer added once disabled: disable `mr-watch` to ship
+  without waiting for the feedback of the merge requests.
 
 ## Shipping a brick with Atlas
 
@@ -162,7 +167,8 @@ For a contribution to the repository rather than to your own catalogue:
 2. Skills and subagents it names go in `crates/atlas-daemon/skills/` and `subagents/`.
 3. `cd crates && cargo test -p atlas-daemon`. The prompts are pinned by fixtures: a new or changed
    text shows in a fixture diff, rewritten on purpose with `ATLAS_UPDATE_FIXTURES=1`.
-4. Update the count and the list of bricks in the README.
+4. Give it `labels` in French and in English.
+5. Update the count and the list of bricks in the README and in [[Shipped Bricks]].
 
 ## Checklist
 
